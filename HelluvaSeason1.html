@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+      
+ body {
+    display: flex;           
+    justify-content: flex-start; 
+    align-items: center;     
+    min-height: 100vh;       
+    background-image: url('https://i.pinimg.com/originals/6b/8a/77/6b8a77d3891b9043bb384a4af3238461.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;     
+    background-position: top left;
+    background-color: rgb(0, 13, 88); 
+    font-family: "Fira Sans", serif;
+    font-size: 2em;
+    font-weight: 700;   
+
+}
+
+h1, li {
+    font-weight: inherit;
+}
+
+#info {
+    margin: 0;       
+    padding: 0;  
+    margin-left: 100px;  
+    border: none;     
+    text-align: left; 
+     
+}
+
+        input {
+               background-color: rgb(205, 58, 58);
+               font-size: 1em;
+        }    
+        
+        input::placeholder {
+              color: rgba(37, 36, 36, 0.5);
+            
+               
+        }  
+</style>
+</head> 
+ <body>
+    
+   <div class="song-list">
+   <h1>Season 1</h1> 
+   <input type="text" placeholder="Songname eingeben..."  spellcheck="false">
+
+<ul>
+<li data-info="Performer:<br> Bryce Pinkham as Stolas|"
+    data-youtube="https://youtu.be/TnBJ9e-uQMA?si=GazaEO5JhLrC5JEd">You Will Be Okay</li>
+<li data-info="Performer:<br> Alex Brightman as Robo Fizz|"
+    data-youtube="https://youtu.be/4fpkNp5vwDc?si=C6Qpdcg51POi8L8s">Loo Loo Land</li>
+<li data-info="Performer:<br> Richard Steven Horvitz as Moxxie |<br> James Monroe Iglehart as Asmodeus 'Ozzie' |<br> Alex Brightman as Fizzarolli |<br> Cristina Valenzuela as Verosika Mayday |<br> Brandon Rogers as Blitzø |<br> Vivian Nixon as Millie|"
+    data-youtube="https://youtu.be/Pni6jn8efFs?si=Una96uOvMv74Crmt">House of Asmodeus</li>
+<li data-info="Performer:<br> Rochelle Diamante (VA Kesha Rose Sebert) as Queen Bee-lzebub / Queen Beelzebub|"
+    data-youtube="https://youtu.be/M1p-A1xJFW8?si=wDzQivJj6Q2tpTye">Cotton Candy</li>
+</ul>
+</div>
+<div id="info">
+    <span id="infoBefore"></span>
+    <img id="infoImg">
+    <span id="infoAfter"></span>
+</div>
+
+
+<div id="info" style="margin-top:10px; padding:5px; border:1px; width:300px;"></div>
+
+  
+<script>
+    document.querySelector('input').addEventListener('input', function() {
+    document.querySelectorAll('ul li').forEach(li => 
+        li.style.display = li.textContent.toLowerCase().includes(this.value.toLowerCase()) ? '' : 'none'
+    );
+});
+document.querySelectorAll('ul li').forEach(li => {
+    li.addEventListener('click', function() {
+        const infoDiv = document.getElementById('info');
+        const youtubeUrl = this.dataset.youtube;
+
+        let performerText = this.dataset.info;
+        let thumbnailHTML = '';
+        if(youtubeUrl) {
+            let videoID = '';
+            
+            if(youtubeUrl.includes('youtu.be/')) {
+                videoID = youtubeUrl.split('youtu.be/')[1].split(/[?&]/)[0];
+            } else if(youtubeUrl.includes('youtube.com/watch')) {
+                videoID = youtubeUrl.split('v=')[1].split('&')[0];
+            }
+
+            if(videoID) {
+                const thumbnailURL = `https://img.youtube.com/vi/${videoID}/maxresdefault.jpg`;
+                thumbnailHTML = `<br><a href="${youtubeUrl}" target="_blank">
+                                    <img src="${thumbnailURL}" style="width:500px; margin-top:10px;">
+                                 </a>`;
+            }
+        }
+        infoDiv.innerHTML = performerText + thumbnailHTML;
+    });
+});
+
+</script>
+
+   
+ </body>
+</html>
